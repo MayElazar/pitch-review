@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer evaluation – final presentations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Kalam:wght@400;700&family=Sometype+Mono:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f2ee;--ink:#14120f;--lime:#d9f51e;--muted:#5d5a53;--line:#cbc8bd;--err:#c22a1d;--mono:"Sometype Mono",ui-monospace,Menlo,monospace;--hand:"Kalam","Bradley Hand",cursive}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(#d9d6cb 1px,transparent 1.2px) 0 0/10px 10px;color:var(--ink);font:16px/1.45 Heebo,system-ui,-apple-system,sans-serif}
+.bar{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--bg);font:12px var(--mono);text-transform:uppercase;letter-spacing:-.02em}
+header.bar{border-bottom:1px solid var(--ink);position:sticky;top:0;z-index:5}
+footer.bar{border-top:1px solid var(--ink)}
+main{max-width:600px;margin:0 auto;padding:0 18px 56px}
+.hero{text-align:center;padding:40px 0 8px}
+h1{font-size:clamp(36px,11vw,60px);font-weight:900;line-height:.9;margin:0;letter-spacing:-.04em;word-spacing:.1em;text-transform:uppercase}
+h1 span{display:inline-block;position:relative;z-index:0}
+h1 span:after{content:"";position:absolute;z-index:-1;left:-4%;right:-6%;bottom:2px;height:.34em;background:var(--lime);border-radius:60% 30% 50% 40%;transform:rotate(-3deg)}
+.lead{max-width:380px;margin:20px auto 8px}
+.lead p{margin:0 0 12px;text-wrap:balance}
+.note{font:15px var(--hand);color:var(--muted);text-transform:uppercase;transform:rotate(-3deg);margin:10px 0}
+.note:after{content:"";display:block;width:110px;height:2px;margin:2px auto 0;background:var(--muted);border-radius:50%;transform:rotate(-2deg)}
+.guide{font:12px var(--mono);text-align:left;border:1px solid var(--ink);background:#fff;margin-top:18px}
+.guide p{display:flex;gap:12px;margin:0;padding:7px 12px}
+.guide p+p{border-top:1px solid var(--line)}
+.guide b{min-width:42px}
+.card{background:var(--bg);border:2px solid var(--ink);padding:18px 16px;margin-top:20px;box-shadow:5px 5px 0 var(--ink);scroll-margin-top:64px}
+#rating{scroll-margin-top:52px}
+.card.bad{border-color:var(--err);box-shadow:5px 5px 0 var(--err)}
+h2{font-size:24px;font-weight:900;line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+.hint{font-size:14px;margin:0 0 12px;color:var(--muted)}
+select,input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;padding:12px}
+select{margin-top:6px}
+textarea{min-height:96px;resize:vertical}
+.extra{margin-top:10px}
+.team{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);padding:11px 13px;margin-top:8px;cursor:pointer}
+.team b{display:block;font-weight:700}
+.team small{color:var(--muted);font:11px var(--mono)}
+.team[aria-pressed=true]{background:var(--lime);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.team[aria-pressed=true] small{color:var(--ink)}
+.team.done b:after{content:"\2713 rated";float:right;font:700 12px var(--mono);background:var(--ink);color:var(--lime);padding:2px 6px}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.scale button{font:600 14px var(--mono);color:var(--ink);background:#fff;border:1px solid var(--line);padding:11px 0;cursor:pointer}
+.scale button[aria-pressed=true]{background:var(--lime);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.send{display:block;width:100%;margin-top:26px;font:900 18px Heebo,sans-serif;text-transform:uppercase;color:var(--ink);background:var(--lime);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:15px;cursor:pointer}
+.send:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.send:disabled{opacity:.5}
+#msg{margin-top:18px;text-align:center;font-weight:700}
+#msg.ok{background:var(--lime);border:2px solid var(--ink);padding:12px}
+#msg.err{color:var(--err)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#party{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(243,242,238,.86)}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.win{position:relative;max-height:100%;overflow:auto;width:100%;max-width:340px;text-align:center;background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:26px 20px 22px;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+.win .emoji{font-size:64px;line-height:1;animation:clap .7s ease-in-out .5s 4}
+.win h2{font-size:34px;text-transform:uppercase;margin:12px 0 8px}
+.win p{margin:0 0 18px}
+.win .send{margin:0}
+#cute{font-weight:700;background:var(--lime);border:2px solid var(--ink);padding:10px 12px}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes clap{50%{transform:scale(1.25) rotate(-12deg)}}
+@media (prefers-reduced-motion:reduce){.win,.win .emoji{animation:none}#confetti{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="bar"><span>Final presentations – Peer review</span><span id="count"></span></header>
+<main>
+<div class="hero">
+  <h1>Excited?<br><span>So are we!</span></h1>
+  <div class="lead">
+    <p>Your classmates are on stage, and you’ve got the best seat in the house 🎤</p>
+    <p>Cheer for what works, spot what’s missing and offer one idea that would make it even better.</p>
+    <p>Give constructive feedback, honestly. We’ll share it anonymously, so be real.<br>And yes, <b>it counts towards your participation&nbsp;grade</b>&nbsp;😉<br>(Rate every team except your own)</p>
+  </div>
+  <div class="note">Good luck!</div>
+</div>
+
+<section class="card" id="c-name">
+  <h2>Your name</h2>
+  <select id="who" aria-label="Your name"></select>
+  <div id="other" class="extra" hidden>
+    <input type="text" id="typed" placeholder="Type your full name" aria-label="Type your full name">
+    <div class="extra"><select id="ownteam" aria-label="Your team"></select></div>
+  </div>
+</section>
+
+<section class="card" id="c-team" hidden>
+  <h2>Which team is presenting?</h2>
+  <p class="hint" id="progress"></p>
+  <div id="teams"></div>
+</section>
+
+<div id="rating" hidden>
+  <div class="guide">
+    <p><b>1–3</b>missing or unclear</p><p><b>4–6</b>there, but generic</p><p><b>7–8</b>clear and convincing</p><p><b>9–10</b>sharp, would win the budget</p>
+  </div>
+  <div id="scores"></div>
+  <section class="card" id="c-gap">
+    <h2>Biggest gap</h2><p class="hint">What is the one thing missing, and why does it matter? Write a full sentence (at least 4 words).</p>
+    <textarea id="gap" aria-label="Biggest gap"></textarea>
+  </section>
+  <section class="card" id="c-fix">
+    <h2>One concrete fix</h2><p class="hint">What exactly would you change or add? Write a full sentence (at least 4 words).</p>
+    <textarea id="fix" aria-label="One concrete fix"></textarea>
+  </section>
+  <button class="send" id="send" type="button">Submit evaluation</button>
+</div>
+<p id="msg" role="status"></p>
+</main>
+<footer class="bar"><span>Peer evaluation</span><span>2026</span></footer>
+<div id="party" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="win">
+    <div class="emoji" aria-hidden="true">👏</div>
+    <h2 id="win-title">You did it!</h2>
+    <p>You’ve given feedback to every team. Thank you for helping your classmates get even better 💛</p>
+    <p id="cute"></p>
+    <button class="send" id="close" type="button">Close</button>
+  </div>
+</div>
+<script>
+var TEAMS=[]; // names are loaded from the private script
+var SCORES=[
+ ['insight','Insight','Do they really get who the audience is and what drives them?'],
+ ['strategy','Strategy','Is the angle sharp, and different from what the brand does today?'],
+ ['story','Story and presentation','How compelling, convincing, clear and focused was it?'],
+ ['overall','Overall','Would you fund this plan?']];
+
+var $=function(id){return document.getElementById(id)};
+var state={team:null,scores:{}};
+var store={get:function(k){try{return JSON.parse(localStorage.getItem('peer-shiri:'+k))}catch(e){return null}},
+           set:function(k,v){try{localStorage.setItem('peer-shiri:'+k,JSON.stringify(v))}catch(e){}}};
+function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function label(i){return 'Group '+(i+1)+' – '+TEAMS[i][0]}
+function name(){return $('who').value==='other'?$('typed').value.trim():$('who').value}
+function ownTeam(){
+  if($('who').value==='other'){return $('ownteam').value===''?-1:Number($('ownteam').value)}
+  for(var i=0;i<TEAMS.length;i++){if(TEAMS[i][1].indexOf($('who').value)>-1)return i}
+  return -1;
+}
+function say(text,cls){$('msg').textContent=text;$('msg').className=cls||''}
+function draftKey(){return 'draft:'+name()+':'+state.team}
+function saveDraft(){if(state.team!==null)store.set(draftKey(),{scores:state.scores,gap:$('gap').value,fix:$('fix').value})}
+
+function fillSelects(){
+  $('who').add(new Option('Choose your name',''));
+  TEAMS.reduce(function(a,t){return a.concat(t[1])},[]).sort().forEach(function(n){$('who').add(new Option(n,n))});
+  $('who').add(new Option('My name is not here','other'));
+  $('ownteam').add(new Option('Choose your team',''));
+  TEAMS.forEach(function(t,i){$('ownteam').add(new Option(label(i),i))});
+}
+function renderTeams(){
+  var own=ownTeam(), ready=name()!=='' && own>-1, done=store.get('done:'+name())||[];
+  $('c-team').hidden=!ready;
+  $('count').textContent=ready?done.filter(function(i){return i!==own}).length+' / '+(TEAMS.length-1):'';
+  $('teams').textContent='';
+  if(!ready){$('rating').hidden=true;return}
+  var rated=0;
+  TEAMS.forEach(function(t,i){
+    if(i===own)return;
+    var b=el('button','', 'team'+(done.indexOf(i)>-1?' done':''));
+    b.type='button';b.setAttribute('aria-pressed',String(state.team===i));
+    b.appendChild(el('b',label(i)));b.appendChild(el('small',t[1].join(', ')));
+    b.onclick=function(){choose(i)};
+    $('teams').appendChild(b);
+    if(done.indexOf(i)>-1)rated++;
+  });
+  $('progress').textContent=rated+' of '+(TEAMS.length-1)+' teams rated';
+}
+function renderScores(){
+  $('scores').textContent='';
+  SCORES.forEach(function(s){
+    var c=el('section','','card');c.id='c-'+s[0];
+    c.appendChild(el('h2',s[1]));c.appendChild(el('p',s[2],'hint'));
+    var row=el('div','','scale');
+    for(var n=1;n<=10;n++)(function(n){
+      var b=el('button',String(n));b.type='button';
+      b.setAttribute('aria-label',s[1]+' '+n);
+      b.setAttribute('aria-pressed',String(state.scores[s[0]]===n));
+      b.onclick=function(){
+        state.scores[s[0]]=n;
+        Array.prototype.forEach.call(row.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
+        c.classList.remove('bad');saveDraft();
+      };
+      row.appendChild(b);
+    })(n);
+    c.appendChild(row);$('scores').appendChild(c);
+  });
+}
+function choose(i){
+  state.team=i;
+  var d=store.get(draftKey())||{};
+  state.scores=d.scores||{};$('gap').value=d.gap||'';$('fix').value=d.fix||'';
+  renderTeams();renderScores();$('rating').hidden=false;say('');
+  $('rating').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function nameChanged(){
+  $('other').hidden=$('who').value!=='other';
+  state.team=null;$('rating').hidden=true;say('');
+  store.set('me',{who:$('who').value,typed:$('typed').value,own:$('ownteam').value});
+  renderTeams();
+}
+// A real sentence: at least 4 words, not repeated characters or keyboard mashing.
+function realText(v){
+  var s=String(v||'').trim().toLowerCase();
+  if(/(\p{L})\1{3,}/u.test(s))return false;
+  var w=(s.match(/\p{L}[\p{L}'’]*/gu)||[]).filter(function(x){return x.length>1||x==='a'||x==='i'});
+  if(w.length<4||new Set(w).size<3)return false;
+  if(w.some(function(x){return x.length>20}))return false;
+  var latin=w.filter(function(x){return /^[a-z'’]{3,}$/.test(x)});
+  var odd=latin.filter(function(x){return !/[aeiouy]/.test(x)||/[^aeiouy'’]{5}/.test(x)});
+  return odd.length*3<=latin.length;
+}
+function missing(){
+  var first=null;
+  SCORES.forEach(function(s){var bad=!state.scores[s[0]];$('c-'+s[0]).classList.toggle('bad',bad);if(bad&&!first)first=$('c-'+s[0])});
+  ['gap','fix'].forEach(function(k){var bad=!realText($(k).value);$('c-'+k).classList.toggle('bad',bad);if(bad&&!first)first=$('c-'+k)});
+  return first;
+}
+// A different closing line for every student, in roster order.
+var CUTE=[];
+function cuteLine(n){
+  var all=TEAMS.reduce(function(a,t){return a.concat(t[1])},[]),i=all.indexOf(n);
+  return n+', '+(i>-1?CUTE[i]:"thank you for your big heart 💛");
+}
+var frame;
+function celebrate(){
+  $('cute').textContent=cuteLine(name());$('party').hidden=false;$('close').focus();
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=$('confetti'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;
+  var colors=['#d9f51e','#14120f','#5b3df5','#ff5c8a','#ffb020'],bits=[],start=null;
+  for(var i=0;i<180;i++){var left=i%2===0;
+    bits.push({x:left?0:W,y:H*.7,vx:(left?1:-1)*(2+Math.random()*W/55),vy:-(8+Math.random()*13),w:6+Math.random()*7,a:Math.random()*6,s:Math.random()*.3-.15,c:colors[i%colors.length]})}
+  function draw(t){
+    if(start===null)start=t;
+    x.clearRect(0,0,W,H);
+    bits.forEach(function(b){
+      b.vy+=.28;b.vx*=.985;b.vy*=.985;b.x+=b.vx;b.y+=b.vy;b.a+=b.s;
+      x.save();x.translate(b.x,b.y);x.rotate(b.a);x.fillStyle=b.c;x.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);x.restore();
+    });
+    if(t-start<4500&&!$('party').hidden)frame=requestAnimationFrame(draw);else x.clearRect(0,0,W,H);
+  }
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);
+}
+function send(){
+  var first=missing();
+  if(first){say('Please complete the fields marked in red. Written answers need a real sentence (at least 4 words).','err');first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  var sent=state.team, who=name();
+  var data={name:who,own:ownTeam(),team:sent,scores:state.scores,gap:$('gap').value.trim(),fix:$('fix').value.trim()};
+  $('send').disabled=true;say('Sending…');
+  function ok(){
+    var done=store.get('done:'+who)||[];if(done.indexOf(sent)<0)done.push(sent);store.set('done:'+who,done);
+    store.set('draft:'+who+':'+sent,null);
+    state.team=null;state.scores={};$('gap').value='';$('fix').value='';$('send').disabled=false;$('rating').hidden=true;
+    renderTeams();
+    say(label(sent)+' saved.'+(done.length>=TEAMS.length-1?' You have rated every team. Thank you!':' Choose the next team when it presents.'),'ok');
+    $('msg').scrollIntoView({behavior:'smooth',block:'center'});
+    if(done.length>=TEAMS.length-1)celebrate();
+  }
+  function fail(){$('send').disabled=false;say('Not saved. Your answers are still here – press Submit again.','err')}
+  fetch(API,{method:'POST',body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){if(j.ok)ok();else fail()}).catch(fail);
+}
+var API='https://script.google.com/macros/s/AKfycbx5pQirUWwRkOedRGU1td7fdbVyqcUFtqSY42zNM4kCTkn3aGezao6Zc1QIx5jdajNeYQ/exec';
+function init(){
+  say('Loading…');
+  fetch(API+'?api=roster').then(function(r){return r.json()}).then(function(j){
+    TEAMS=j.teams;CUTE=j.cute;say('');
+    fillSelects();
+    var me=store.get('me');if(me){$('who').value=me.who;$('typed').value=me.typed;$('ownteam').value=me.own}
+    $('other').hidden=$('who').value!=='other';
+    renderTeams();
+  }).catch(function(){say('Could not load. Please refresh the page.','err')});
+}
+init();
+$('who').onchange=nameChanged;$('ownteam').onchange=nameChanged;$('typed').onchange=nameChanged;
+$('gap').oninput=$('fix').oninput=function(){saveDraft();this.parentNode.classList.remove('bad')};
+$('send').onclick=send;
+$('close').onclick=function(){$('party').hidden=true};
+</script>
+</body>
+</html>

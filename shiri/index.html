@@ -273,7 +273,7 @@ function send(){
   function fail(){$('send').disabled=false;say('Not saved. Your answers are still here – press Submit again.','err')}
   fetch(API,{method:'POST',body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){if(j.ok)ok();else fail()}).catch(fail);
 }
-var API='https://script.google.com/macros/s/AKfycbx5pQirUWwRkOedRGU1td7fdbVyqcUFtqSY42zNM4kCTkn3aGezao6Zc1QIx5jdajNeYQ/exec';
+var API='https://script.google.com/macros/s/AKfycbxnT7VQjSZqqMkMK30H-fzU79adZ-esZ7cZu-_59XsE5DX8-lihspdPdh1R6kxHgqF1/exec';
 function init(){
   say('Loading…');
   fetch(API+'?api=roster').then(function(r){return r.json()}).then(function(j){

@@ -277,7 +277,7 @@ function send(){
   function fail(){$('send').disabled=false;say('לא נשמר. התשובות עדיין כאן – לחצו שוב על שליחה.','err')}
   fetch(API,{method:'POST',body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){if(j.ok)ok();else fail()}).catch(fail);
 }
-var API='https://script.google.com/macros/s/AKfycbyMxaoLBaZvLbwO8tTcNHGWRVhBg0zVLxc5RQNez7OYck5cuJEWWTPLoS--v42EHVHC/exec';
+var API='https://script.google.com/macros/s/AKfycbytInqnrDcKxeOIu_7CepUCDSp7FS3rMBq7h71Tz7ms4nvAstvjjYa-aIeu8-TiHWpycA/exec';
 function init(){
   say('טוען…');
   fetch(API+'?api=roster').then(function(r){return r.json()}).then(function(j){

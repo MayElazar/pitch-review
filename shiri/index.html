@@ -59,10 +59,18 @@ textarea{min-height:96px;resize:vertical}
 .win h2{font-size:34px;text-transform:uppercase;margin:12px 0 8px}
 .win p{margin:0 0 18px}
 .win .send{margin:0}
-#cute{font-weight:700;background:var(--lime);border:2px solid var(--ink);padding:10px 12px}
+#cute{font-weight:700;margin:0 0 12px;animation:up .45s ease-out .9s both}
+#cute+p{animation:up .45s ease-out 1.35s both}
+.win .send{animation:up .45s ease-out 1.8s both}
+.win h2 .w{display:inline-block;white-space:nowrap}
+.win h2 i{display:inline-block;font-style:normal;animation:letter .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.25s + var(--n)*55ms)}
+#x{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;font:400 26px/1 Heebo,sans-serif;background:none;border:0;color:var(--ink);cursor:pointer;transition:transform .2s}
+#x:hover{transform:rotate(90deg) scale(1.15)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes letter{from{opacity:0;transform:translateY(22px) scale(.3) rotate(-20deg)}70%{opacity:1;transform:translateY(-5px) scale(1.12) rotate(4deg)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}to{opacity:1;transform:none}}
 @keyframes clap{50%{transform:scale(1.25) rotate(-12deg)}}
-@media (prefers-reduced-motion:reduce){.win,.win .emoji{animation:none}#confetti{display:none}}
+@media (prefers-reduced-motion:reduce){.win,.win *{animation:none!important}#confetti{display:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -115,10 +123,11 @@ textarea{min-height:96px;resize:vertical}
 <div id="party" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="win">
+    <button id="x" type="button" aria-label="Close">×</button>
     <div class="emoji" aria-hidden="true">👏</div>
     <h2 id="win-title">You did it!</h2>
-    <p>You’ve given feedback to every team. Thank you for helping your classmates get even better 💛</p>
     <p id="cute"></p>
+    <p>You’ve given feedback to every team. Thank you for helping your classmates get even better.</p>
     <button class="send" id="close" type="button">Close</button>
   </div>
 </div>
@@ -229,7 +238,7 @@ function cuteLine(n){
 }
 var frame;
 function celebrate(){
-  $('cute').textContent=cuteLine(name());$('party').hidden=false;$('close').focus();
+  $('cute').textContent=cuteLine(name()).replace(/\s*[\p{Extended_Pictographic}\uFE0F\u200D]+/gu,'');$('party').hidden=false;$('close').focus();
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var c=$('confetti'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;
   var colors=['#d9f51e','#14120f','#5b3df5','#ff5c8a','#ffb020'],bits=[],start=null;
@@ -279,7 +288,13 @@ init();
 $('who').onchange=nameChanged;$('ownteam').onchange=nameChanged;$('typed').onchange=nameChanged;
 $('gap').oninput=$('fix').oninput=function(){saveDraft();this.parentNode.classList.remove('bad')};
 $('send').onclick=send;
-$('close').onclick=function(){$('party').hidden=true};
+$('close').onclick=$('x').onclick=function(){$('party').hidden=true};
+(function(){ // the title pops in letter by letter
+  var h=$('win-title'),text=h.textContent,n=0;h.textContent='';h.setAttribute('aria-label',text);
+  text.split(' ').forEach(function(word,k){if(k)h.appendChild(document.createTextNode(' '));
+    var w=el('span','','w');w.setAttribute('aria-hidden','true');
+    Array.from(word).forEach(function(c){var i=el('i',c);i.style.setProperty('--n',n++);w.appendChild(i)});h.appendChild(w)});
+})();
 </script>
 </body>
 </html>
